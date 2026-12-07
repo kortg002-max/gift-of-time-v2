@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f3">
+<meta name="description" content="The Gift of Time: create an experience gift, personalize it, and plan it together.">
+<title>The Gift of Time · Interactive Prototype V2</title>
+<style>
+:root{
+  --bg:#f8f6f3;--ink:#252a27;--muted:#626b65;--line:#e1ded9;
+  --rose:#945467;--dust:#b57786;--blush:#f3e3e9;--blush2:#f9eff2;
+  --green:#51765f;--sage:#e4eee6;--cream:#f6eedd;--lav:#ece7f5;--white:#fff;
+  --shadow:0 22px 44px rgba(37,42,39,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid #bb7189;outline-offset:3px}
+.container{width:min(1200px,100%);margin:0 auto;padding:30px 24px 74px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 40px}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:1.6px;font-size:12px}
+.mark{height:27px;width:27px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--rose);font-size:17px}
+.ghost-top{border:1px solid var(--line);border-radius:100px;background:var(--white);color:var(--ink);padding:10px 17px;font-size:12px;font-weight:750}
+.eyebrow{text-transform:uppercase;font-weight:820;font-size:11px;letter-spacing:1.85px;color:var(--rose)}
+h1{font-size:clamp(39px,5vw,66px);line-height:1.06;letter-spacing:-2.6px;margin:12px 0 17px}
+.deck{margin:0;max-width:760px;color:var(--muted);font-size:17px;line-height:1.7}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 332px;align-items:start;gap:28px;margin-top:30px}
+.stage{background:#f0e8e8;border-radius:27px;padding:25px 28px 36px;min-width:0}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.stage-label{font-size:11px;font-weight:850;letter-spacing:1px;color:#8d6773;text-transform:uppercase}
+.progress{display:flex;gap:6px;align-items:center}
+.progress span{display:block;height:7px;width:19px;border-radius:20px;background:#d6c5c7;transition:all .2s}
+.progress span.on{background:var(--rose)}
+.progress span.current{width:32px}
+.phone{max-width:470px;margin:auto;border:9px solid #292f2c;border-radius:38px;background:var(--white);padding:30px 25px 24px;position:relative;box-shadow:var(--shadow);min-height:640px}
+.phone:before{content:"";position:absolute;top:10px;left:calc(50% - 41px);background:#deded9;height:6px;width:82px;border-radius:20px}
+.brand{font-weight:850;color:var(--rose);letter-spacing:2.4px;font-size:12px;margin:14px 0 22px}
+h2.screen{font-size:30px;letter-spacing:-.85px;line-height:1.17;margin:0 0 9px;font-weight:850}
+.lead{font-size:14px;color:var(--muted);line-height:1.62;margin:0 0 20px}
+h3{margin:0}
+.mini-caps{font-size:10px;font-weight:850;letter-spacing:1.25px;color:var(--rose);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.pill{border:none;background:#f1eeeb;border-radius:100px;color:var(--muted);font-size:11px;font-weight:800;padding:8px 11px}
+.pill.chosen{background:var(--blush);color:var(--rose)}
+.idea{min-height:84px;background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;display:block;transition:.15s;color:var(--ink)}
+.idea:hover{background:var(--blush2);border-color:var(--dust);transform:translateY(-1px)}
+.idea strong{font-size:13px;line-height:1.27;display:block;margin-top:6px}
+.idea .mini-caps{font-size:9px;letter-spacing:.8px}
+.custom-tile{width:100%;border:1px dashed var(--dust);border-radius:14px;background:var(--blush);padding:16px;display:flex;align-items:center;gap:13px;text-align:left;color:var(--ink);margin-bottom:15px}
+.plus{width:34px;height:34px;border-radius:12px;background:var(--white);display:grid;place-items:center;flex:none;color:var(--rose);font-size:25px;font-weight:400}
+.custom-tile strong{display:block;font-size:14px;margin-bottom:3px}.custom-tile small{font-size:12px;color:var(--muted);line-height:1.4}
+.field{display:block;margin-bottom:15px}
+.field>span,.field legend{font-size:10px;font-weight:850;color:var(--rose);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:7px}
+.field input,.field textarea,.field select{background:#fbfaf8;border:1px solid var(--line);border-radius:11px;padding:12px 13px;color:var(--ink);width:100%;font-size:14px;outline-color:var(--dust)}
+.field textarea{min-height:80px;line-height:1.5;resize:vertical}
+.field .micro{display:block;font-size:11px;font-weight:400;letter-spacing:normal;color:var(--muted);text-transform:none;margin-top:6px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.occasion{display:flex;gap:6px;margin:4px 0 14px}
+.choice{padding:8px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:750;background:#faf9f6}
+.choice.chosen{border-color:var(--green);background:var(--sage);color:var(--green)}
+.section-head{display:flex;align-items:center;gap:10px;margin:20px 0 13px;font-weight:800;font-size:14px}
+.section-head:after{content:"";height:1px;background:var(--line);flex:1}
+.action{width:100%;background:var(--ink);border:1px solid var(--ink);color:var(--white);padding:14px 17px;border-radius:12px;font-size:14px;font-weight:800;transition:.15s}
+.action:hover{background:#3e4540}
+.action.alt{background:#faf9f7;color:var(--ink);border-color:var(--line)}
+.action.alt:hover{background:var(--sage)}
+.action.rose{background:var(--rose);border-color:var(--rose)}
+.action.rose:hover{background:#7e4355}
+.action.green{background:var(--green);border-color:var(--green)}
+.button-stack{display:grid;gap:9px;margin-top:18px}
+.linkbtn{display:block;border:0;background:none;text-decoration:underline;color:var(--muted);font-size:12px;margin:14px auto 0;padding:3px 5px;text-align:center}
+.panel{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:20px;margin:15px 0}
+.panel h3{font-size:15px;margin-bottom:9px}
+.panel p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.gift-art{background:var(--blush);border-radius:17px;padding:27px 19px;text-align:center;margin:16px 0;min-height:198px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.gift-art.sage{background:var(--sage)}
+.art-icon{font-size:36px;line-height:1.1;margin-bottom:12px;font-weight:600}
+.gift-art h3{font-size:24px;line-height:1.15;letter-spacing:-.45px;margin-bottom:9px}
+.gift-art p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.personal-note{background:#f8f6f3;border-radius:14px;padding:16px;font-size:14px;line-height:1.6;margin:13px 0;overflow-wrap:anywhere}
+.data-line{display:flex;align-items:baseline;gap:11px;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}
+.data-line:last-of-type{border-bottom:0}
+.data-line b{flex:0 0 72px;color:var(--rose);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.data-line span{overflow-wrap:anywhere}
+.softbox{background:var(--sage);padding:14px;border-radius:13px;font-size:12px;line-height:1.55;color:#395545;margin:14px 0}
+.softbox.cream{background:var(--cream);color:#665a37}
+.softbox.pink{background:var(--blush);color:#794859}
+.badge{display:inline-block;border-radius:100px;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:1px;background:var(--sage);color:var(--green);padding:8px 10px;margin:0 0 13px}
+.badge.rose{background:var(--blush);color:var(--rose)}
+.role{font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:1.3px;font-weight:850;margin-bottom:13px}
+.readout{border:1px solid var(--line);background:#fbfaf8;border-radius:12px;padding:14px;font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0;overflow-wrap:anywhere}
+.readout strong{color:var(--ink)}
+.status-symbol{font-size:38px;line-height:1.4;color:var(--green);margin-bottom:8px}
+.side{position:sticky;top:20px;display:grid;gap:14px}
+.sidecard{background:var(--white);padding:23px;border-radius:20px;border:1px solid var(--line)}
+.sidecard.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.sidecard.dark .eyebrow{color:#e8c2cd}
+.sidecard h2{font-size:22px;letter-spacing:-.4px;margin:12px 0 10px}
+.sidecard p,.sidecard li{font-size:13px;line-height:1.7;color:var(--muted)}
+.sidecard.dark p{color:#cdd6cd}
+.sidecard ul{padding-left:18px;margin:12px 0 0}
+.divider{height:1px;background:var(--line);margin:15px 0}
+.sidecard code{background:var(--bg);padding:3px 5px;border-radius:5px;font-size:12px}
+.notice{margin-top:23px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--white);padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;max-width:min(440px,calc(100% - 36px));opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s;z-index:10}
+#toast.visible{opacity:1;transform:none}
+@media(max-width:900px){.main{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.stage{padding:21px 14px 28px}.phone{max-width:510px}}
+@media(max-width:640px){.container{padding:19px 13px 45px}.topline{margin-bottom:28px}.ghost-top{font-size:11px;padding:9px 12px}.wordmark{font-size:10px;letter-spacing:1px}h1{letter-spacing:-1.7px}.deck{font-size:14px}.main{margin-top:22px}.phone{border-width:7px;border-radius:29px;padding:26px 16px 20px;min-height:540px}.side{grid-template-columns:1fr}.stage{border-radius:17px;padding:17px 8px 22px}.stage-top{padding:0 8px}.idea{min-height:78px;padding:9px}.idea strong{font-size:12px}h2.screen{font-size:27px}.twocol{gap:8px}.field input,.field textarea,.field select{padding:11px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topline">
+    <div class="wordmark"><span class="mark" aria-hidden="true">♡</span> THE GIFT OF TIME</div>
+    <button class="ghost-top" data-action="reset">Start a new gift ↗</button>
+  </div>
+  <div class="eyebrow">Buy Nothing, Do Something · Parsons Design Research 02 · Prototype V2</div>
+  <h1>Give something that lasts.</h1>
+  <p class="deck">An experience, a skill, a helping hand. Create a gift of time that feels personal, then let the other person accept it or help shape the plan.</p>
+  <main class="main">
+    <section class="stage" aria-label="Interactive gift experience">
+      <div class="stage-top"><div class="stage-label" id="step-label">01 / EXPLORE</div><div class="progress" id="progress" aria-label="Progress"></div></div>
+      <div class="phone"><div id="app" aria-live="polite"></div></div>
+    </section>
+    <aside class="side" id="aside" aria-label="About the prototype"></aside>
+  </main>
+  <div class="notice">A student design research prototype exploring alternatives to material gift-giving. Experiences happen in real life; this website helps people describe an idea, share a thoughtful invitation, and make a plan. No purchase or account required.</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const ideas = [
+ {id:'dinner',name:'A special dinner',category:'COOK + SHARE',detail:'A dinner together where I teach you to make your favorite dish.',icon:'♨'},
+ {id:'recipe',name:'A family recipe',category:'COOK + SHARE',detail:'Let’s cook a family recipe together and pass on how it is made.',icon:'♧'},
+ {id:'baking',name:'A baking lesson',category:'COOK + SHARE',detail:'We will bake something you love and share the recipe.',icon:'♡'},
+ {id:'walk',name:'A photo walk',category:'TIME TOGETHER',detail:'Let’s explore a neighborhood and take photos together.',icon:'✦'},
+ {id:'stories',name:'An afternoon of stories',category:'TIME TOGETHER',detail:'An afternoon to share old stories and family memories.',icon:'❀'},
+ {id:'games',name:'Game night',category:'TIME TOGETHER',detail:'A relaxed evening playing games we already have.',icon:'◇'},
+ {id:'mend',name:'Learn to mend',category:'TEACH A SKILL',detail:'I will show you how to repair clothes with things we already own.',icon:'✳'},
+ {id:'draw',name:'A drawing lesson',category:'TEACH A SKILL',detail:'A one-on-one drawing session using materials we have.',icon:'✎'},
+ {id:'language',name:'A language exchange',category:'TEACH A SKILL',detail:'We will practice a language together in a casual session.',icon:'✧'},
+ {id:'closet',name:'Closet restyle',category:'HELP + CARE',detail:'I will help put together new outfits from what you already own.',icon:'⌁'},
+ {id:'help',name:'A helping afternoon',category:'HELP + CARE',detail:'A few hours of help with something you have been meaning to do.',icon:'✓'},
+ {id:'plants',name:'Plant-care lesson',category:'HELP + CARE',detail:'We will care for your plants together and share what we know.',icon:'♧'}
+];
+const categories=['ALL','COOK + SHARE','TIME TOGETHER','TEACH A SKILL','HELP + CARE'];
+const app=document.getElementById('app');
+const aside=document.getElementById('aside');
+const stepLabel=document.getElementById('step-label');
+const progress=document.getElementById('progress');
+let toastTimer;
+const emptyGift=()=>({id:makeId(),title:'',description:'',from:'',to:'',message:'',mode:'In person',place:'',date:'',time:'',duration:'120',ideaId:'custom',icon:'♡'});
+let state={screen:'browse',filter:'ALL',gift:emptyGift(),sharedGift:null,suggestion:null,response:null,fromLink:false,source:'new'};
+function makeId(){return 'got-'+Math.random().toString(36).slice(2,10)+'-'+Date.now().toString(36)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function trim(s,n=2000){return String(s??'').slice(0,n).trim()}
+function note(s){return String(s??'').replace(/\r\n/g,'\n')}
+function asGift(g){const blank=emptyGift();const fields=['id','title','description','from','to','message','mode','place','date','time','duration','ideaId','icon'];if(!g||typeof g!=='object')return blank;for(const k of fields)if(typeof g[k]==='string')blank[k]=g[k].slice(0,k==='description'||k==='message'?3000:400);if(!['In person','Remote'].includes(blank.mode))blank.mode='In person';if(!/^\d{4}-\d{2}-\d{2}$/.test(blank.date))blank.date='';if(!/^\d{2}:\d{2}$/.test(blank.time))blank.time='';if(!/^\d+$/.test(blank.duration))blank.duration='120';return blank}
+function encode(data){const bytes=new TextEncoder().encode(JSON.stringify(data));let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decode(str){const padded=str.replace(/-/g,'+').replace(/_/g,'/');const data=atob(padded.padEnd(Math.ceil(padded.length/4)*4,'='));const arr=Uint8Array.from(data,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(arr))}
+function giftLink(g){return location.href.split('#')[0]+'#gift='+encode({v:2,gift:asGift(g)})}
+function responseLink(g,r){return location.href.split('#')[0]+'#response='+encode({v:2,gift:asGift(g),response:r})}
+function screenTitle(t,sub){return `<div class="brand">GIFT OF TIME</div><h2 class="screen">${t}</h2>${sub?`<p class="lead">${sub}</p>`:''}`}
+function button(label,action,kind='',extras=''){return `<button type="button" class="action ${kind}" data-action="${action}" ${extras}>${esc(label)}</button>`}
+function backButton(label='Go back'){return `<button type="button" class="linkbtn" data-action="back">${esc(label)}</button>`}
+function field(label,id,value,type='text',placeholder='',extra=''){return `<label class="field"><span>${esc(label)}</span><input id="${id}" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" ${extra}></label>`}
+function textarea(label,id,value,placeholder='',height=''){return `<label class="field"><span>${esc(label)}</span><textarea id="${id}" placeholder="${esc(placeholder)}" ${height}>${esc(value)}</textarea></label>`}
+function modeButtons(current,scope){return `<div class="occasion" role="group" aria-label="Experience format"><button class="choice ${current==='In person'?'chosen':''}" type="button" data-action="mode" data-scope="${scope}" data-value="In person">In person</button><button class="choice ${current==='Remote'?'chosen':''}" type="button" data-action="mode" data-scope="${scope}" data-value="Remote">Remote / long-distance</button></div>`}
+function scheduleFields(g,scope){const prefix=scope==='suggest'?'s':'g';return `<div class="section-head">When and where</div><p class="lead" style="margin-bottom:13px">A date is optional. You can leave it open and decide together later.</p>${modeButtons(g.mode,scope)}${field(g.mode==='Remote'?'Video link / platform (optional)':'Place (optional)',prefix+'-place',g.place,'text',g.mode==='Remote'?'e.g. FaceTime or Zoom':'e.g. Mom’s kitchen')}
+<div class="twocol">${field('Suggested date',prefix+'-date',g.date,'date')}${field('Start time',prefix+'-time',g.time,'time')}</div>${g.mode==='Remote'?'<p class="lead" style="font-size:11px;margin-top:-3px;margin-bottom:12px">For long-distance plans, confirm the timezone together before importing the calendar invitation.</p>':''}<label class="field"><span>Duration</span><select id="${prefix}-duration">${[['30','30 minutes'],['60','1 hour'],['90','1.5 hours'],['120','2 hours'],['180','3 hours'],['240','4 hours']].map(([v,l])=>`<option value="${v}" ${g.duration===v?'selected':''}>${l}</option>`).join('')}</select></label>`}
+function card(g,variant=''){return `<div class="gift-art ${variant}"><div class="art-icon" aria-hidden="true">${esc(g.icon||'♡')}</div><h3>${esc(g.title||'Your own gift of time')}</h3><p>${esc(g.description||'A personal experience to share together.')}</p></div>`}
+function formatDate(g){if(!g.date||!g.time)return 'To be decided together';const [y,m,d]=g.date.split('-').map(Number);const [h,mi]=g.time.split(':').map(Number);const dt=new Date(y,m-1,d,h,mi);if(Number.isNaN(dt.getTime()))return 'To be decided together';const date=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(dt);const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(dt);const mins=Number(g.duration)||120;return `${date} · ${time} (${mins>=60?`${mins/60} hr${mins===60?'':'s'}`:`${mins} mins`})`}
+function details(g){return `<div class="data-line"><b>From</b><span>${esc(g.from||'The giver')}</span></div><div class="data-line"><b>To</b><span>${esc(g.to||'You')}</span></div><div class="data-line"><b>When</b><span>${esc(formatDate(g))}</span></div><div class="data-line"><b>Where</b><span>${esc(g.place||(g.mode==='Remote'?'Online — details to be agreed':'In person — place to be agreed'))}</span></div>${g.message?`<div class="personal-note">“${esc(g.message)}”</div>`:''}`}
+function browse(){const filtered=ideas.filter(i=>state.filter==='ALL'||i.category===state.filter);return screenTitle('Choose an experience.','Start with an idea or create something completely your own. Nothing to purchase or print.')+`<button class="custom-tile" data-action="custom"><span class="plus">+</span><span><strong>Create your own gift idea</strong><small>Any experience, skill, activity, or thoughtful act.</small></span></button><div class="pillrow">${categories.map(c=>`<button class="pill ${state.filter===c?'chosen':''}" data-action="filter" data-value="${esc(c)}" aria-pressed="${state.filter===c}">${esc(c==='ALL'?'All ideas':({'COOK + SHARE':'Cook','TIME TOGETHER':'Together','TEACH A SKILL':'Teach','HELP + CARE':'Help'}[c]))}</button>`).join('')}</div><div class="grid">${filtered.map(i=>`<button class="idea" data-action="idea" data-value="${i.id}"><span class="mini-caps">${esc(i.category)}</span><strong>${esc(i.name)}</strong></button>`).join('')}</div>`}
+function editor(){const g=state.gift;return screenTitle('Make it yours.','Everything is editable — the activity, names, message, place, and suggested time.')+`<div class="section-head">The experience</div>${field('Gift / activity name','g-title',g.title,'text','e.g. A day of cooking together','maxlength="90"')}${textarea('What will you do together?','g-description',g.description,'Describe your gift in your own words.','maxlength="1000"')}<div class="section-head">Make it personal</div><div class="twocol">${field('To','g-to',g.to,'text','Recipient','maxlength="80"')}${field('From','g-from',g.from,'text','Your name','maxlength="80"')}</div>${textarea('A personal note (optional)','g-message',g.message,'Tell them why you chose this experience.','maxlength="1000"')}${scheduleFields(g,'gift')}<div class="button-stack">${button('Preview your gift','preview')}${button('Browse other ideas','browse','alt')}</div>`}
+function preview(){const g=state.gift;return screenTitle(`A gift for ${esc(g.to)}.`, 'A thoughtful invitation to spend time together — no physical gift required.')+card(g)+details(g)+`<div class="softbox">The recipient can accept, decline, or suggest a different activity, place, or time. You stay in control of the final plan together.</div><div class="button-stack">${button('Create shareable gift link','share','rose')}${button('Edit this gift','edit','alt')}</div>`}
+function share(){const g=state.gift;return screenTitle('Your invitation is ready.','Share the link with your recipient. They can open it on their phone and respond.')+card(g)+`<div class="readout"><strong>Made for ${esc(g.to)}</strong><br>${esc(formatDate(g))}</div><div class="button-stack">${button('Copy gift link','copy-gift','rose')}${button('Preview as recipient (demo)','demo-recipient','alt')}${button('Edit invitation','edit','alt')}</div><div class="softbox cream"><strong>How replies work:</strong> The recipient creates a response link and sends it back to you. GitHub Pages cannot automatically deliver messages or store changes.</div><p class="lead" style="font-size:12px;margin-bottom:0">Anyone with the link can read the invitation, so avoid private or sensitive details.</p>`}
+function recipient(){const g=state.sharedGift;return `<div class="role">${state.fromLink?'A GIFT SENT TO YOU':'RECIPIENT VIEW · CLASSROOM DEMO'}</div>`+screenTitle(`A gift for ${esc(g.to)}!`,`${esc(g.from)} is offering you something personal.`)+card(g)+details(g)+`<div class="softbox">This invitation is an offer, not an obligation. Choose what feels right for you.</div><div class="button-stack">${button('Accept this gift','accept','green')}${button('Suggest changes','suggest','alt')}${button('Decline kindly','decline','alt')}</div>${!state.fromLink?`<button class="linkbtn" data-action="return-share">Back to creator view</button>`:''}`}
+function suggest(){const g=state.suggestion;return screenTitle('Make it work for you.','Propose a different activity, date, time, or place. The giver can review your changes.')+`<div class="section-head">Your proposed experience</div>${field('Activity name','s-title',g.title,'text','e.g. A baking afternoon','maxlength="90"')}${textarea('What would you like to do?','s-description',g.description,'Describe your idea.','maxlength="1000"')}${scheduleFields(g,'suggest')}${textarea('Message to the giver (optional)','s-note',state.replyNote||'','e.g. I love this, but Sunday works better for me.','maxlength="1000"')}<div class="button-stack">${button('Create suggestion response','submit-suggestion','rose')}${button('Back to invitation','return-recipient','alt')}</div>`}
+function decline(){const g=state.sharedGift;return screenTitle('It’s okay to say no.','A gift of time should never feel like an obligation.')+`<div class="gift-art"><div class="art-icon">♡</div><h3>Thanks for thinking of me.</h3><p>${esc(g.from)} will see that you declined, with a note if you choose to add one.</p></div>${textarea('Optional note to the giver','decline-note',state.replyNote||'','e.g. I appreciate the invitation, but I can’t commit right now.','maxlength="1000"')}<div class="button-stack">${button('Create decline response','submit-decline')}${button('Back to invitation','return-recipient','alt')}</div>`}
+function responseScreen(){const r=state.response;const g=state.sharedGift;const titles={accepted:'Gift accepted!',declined:'Response ready.',suggested:'Suggestion ready.'};const blurbs={accepted:`You’ve accepted ${esc(g.from)}’s gift.`,declined:`You’ve kindly declined ${esc(g.from)}’s invitation.`,suggested:`Your changes are ready for ${esc(g.from)} to review.`};const icon={accepted:'✓',declined:'♡',suggested:'↗'}[r.type];return screenTitle(titles[r.type],blurbs[r.type])+`<div class="gift-art ${r.type==='accepted'?'sage':''}"><div class="art-icon">${icon}</div><h3>${esc(r.type==='suggested'?r.changes.title:g.title)}</h3><p>${esc(r.type==='suggested'?formatDate(r.changes):formatDate(g))}</p></div>${r.note?`<div class="personal-note">“${esc(r.note)}”</div>`:''}<div class="softbox cream"><strong>Next step:</strong> Copy your response link and send it back to ${esc(g.from)} using text or email. Nothing is sent automatically.</div><div class="button-stack">${button('Copy response link','copy-response','rose')}${r.type==='accepted'&&g.date&&g.time?button('Download calendar invitation (.ics)','ics','alt'):''}${button('Review as giver (demo)','demo-review','alt')}</div><button class="linkbtn" data-action="return-recipient">Back to invitation</button>`}
+function review(){const r=state.response;const g=state.sharedGift;const typ={accepted:'Accepted',declined:'Declined',suggested:'Changes suggested'}[r.type];let msg='';if(r.type==='accepted')msg=`${esc(g.to)} accepted your invitation${g.date&&g.time?' and the proposed time':'! You can still agree on a date together'}.`;
+if(r.type==='declined')msg=`${esc(g.to)} declined your invitation. You can offer another idea, but there is no pressure to do so.`;
+if(r.type==='suggested')msg=`${esc(g.to)} suggested a different version of the plan. Review it before sending an updated invitation.`;
+return `<div class="role">${state.fromLink?'RESPONSE LINK · GIVER VIEW':'GIVER VIEW · CLASSROOM DEMO'}</div>`+screenTitle(`${typ}.`,msg)+`<div class="badge ${r.type==='declined'?'rose':''}">${esc(typ)}</div>`+card(r.type==='suggested'?r.changes:g,r.type==='accepted'?'sage':'')+
+(r.type==='suggested'?`<div class="readout"><strong>Original plan</strong><br>${esc(g.title)}<br>${esc(formatDate(g))}<br>${esc(g.place||g.mode)}</div><div class="readout"><strong>Suggested plan</strong><br>${esc(r.changes.title)}<br>${esc(formatDate(r.changes))}<br>${esc(r.changes.place||r.changes.mode)}</div>`:`<div class="readout"><strong>${esc(formatDate(g))}</strong><br>${esc(g.place||g.mode)}</div>`)+
+(r.note?`<div class="personal-note"><span class="mini-caps">MESSAGE FROM ${esc(g.to)}</span><br>“${esc(r.note)}”</div>`:'')+`<div class="button-stack">${r.type==='suggested'?button('Use changes & share an updated gift','adopt','green'):''}${r.type==='accepted'&&g.date&&g.time?button('Download calendar invitation (.ics)','ics','green'):''}${r.type==='accepted'&&!g.date?button('Propose a date now','propose-date','green'):''}${button('Create another gift','reset','alt')}</div><div class="softbox cream">${r.type==='suggested'?'Changes are not automatically accepted. Share the updated invitation so both people can agree.':'This prototype stores no accounts or messages. The response was shared through a link, not delivered automatically.'}</div>`}
+function sidebar(){const s=state.screen;let heading='A gift is more than a purchase.';let detail='Turn an intention into a shared experience instead of another thing to buy.';
+ if(s==='browse'){heading='An idea worth sharing.';detail='Start from one of the twelve suggestions or create an entirely original gift. Every example can be rewritten.'}
+ if(s==='edit'){heading='Make it personal.';detail='The giver controls the activity and can propose a date or leave scheduling open. No fixed options or categories are required.'}
+ if(s==='preview'||s==='share'){heading='The experience is the gift.';detail='A personal note and thoughtful presentation can preserve the feeling of gifting. The website only helps the real-world experience happen.'}
+ if(s==='recipient'||s==='suggest'||s==='decline'){heading='Consent matters.';detail='Receiving time should feel like a genuine invitation. The recipient can accept, decline, or propose changes without pressure.'}
+ if(s==='response'||s==='review'){heading='Make a shared plan.';detail='The recipient can reply with a link; the giver can review suggestions, share a revised plan, and download a calendar file when the time is set.'}
+ return `<div class="sidecard dark"><div class="eyebrow">What we’re testing</div><h2>${heading}</h2><p>${detail}</p></div><div class="sidecard"><span class="badge">Interactive prototype V2</span><h2>What you can do</h2><ul><li>Invent an original gift or customize an idea.</li><li>Choose the activity, place, date, time, and duration.</li><li>Open the invitation from the recipient’s side.</li><li>Accept, decline, or suggest changes.</li><li>Copy links to share gifts and replies.</li><li>Download a real calendar <code>.ics</code> file.</li></ul><div class="divider"></div><p><strong>Important:</strong> No accounts or backend. Responses aren't sent automatically; the recipient must share a response link. Calendar files download locally; they do not sync calendars.</p></div>`}
+function flowInfo(){const screen=state.screen;const steps={browse:0,edit:1,preview:2,share:3,recipient:4,suggest:5,decline:5,response:6,review:6};const names={browse:'01 / EXPLORE',edit:'02 / PERSONALIZE',preview:'03 / PREVIEW',share:'04 / SHARE',recipient:'05 / RECIPIENT',suggest:'06 / SUGGEST',decline:'06 / DECLINE',response:'07 / REPLY',review:'07 / GIVER REVIEW'};stepLabel.textContent=names[screen]||'THE EXPERIENCE';progress.innerHTML=Array.from({length:7},(_,i)=>`<span class="${i<=steps[screen]?'on':''} ${i===steps[screen]?'current':''}"></span>`).join('')}
+function render(){flowInfo();const views={browse,edit:editor,preview,share,recipient,suggest,decline,response:responseScreen,review};app.innerHTML=(views[state.screen]||browse)();aside.innerHTML=sidebar()}
+function move(next){state.screen=next;render();if(window.innerWidth<900)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'})}
+function notify(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3600)}
+function check(g){if(!trim(g.title))return 'Give your experience a title.';if(!trim(g.description))return 'Describe what you will do together.';if(!trim(g.to)||!trim(g.from))return 'Add both the recipient and giver names.';if((g.date&&!g.time)||(!g.date&&g.time))return 'Choose both a date and start time, or leave both blank.';if(g.date&&g.time){const d=new Date(`${g.date}T${g.time}:00`);if(Number.isNaN(d.getTime()))return 'Please choose a valid date and time.'}return ''}
+function syncField(id,value){const g=state.gift;const sm={
+ 'g-title':'title','g-description':'description','g-from':'from','g-to':'to','g-message':'message','g-date':'date','g-time':'time','g-place':'place','g-duration':'duration',
+ 's-title':'title','s-description':'description','s-date':'date','s-time':'time','s-place':'place','s-duration':'duration'};const key=sm[id];if(!key)return;if(id.startsWith('s-')){if(state.suggestion)state.suggestion[key]=value}else g[key]=value}
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='s-note'||t.id==='decline-note'){state.replyNote=t.value;return}syncField(t.id,t.value)});
+app.addEventListener('change',e=>{if(e.target.id)syncField(e.target.id,e.target.value)});
+function setIdea(id){const i=ideas.find(x=>x.id===id);if(!i)return;state.gift={...emptyGift(),title:i.name,description:i.detail,from:'Maya',to:'Mom',message:id==='dinner'?'Mom, I want to make your favorite dish with you. This year, my gift is our time together!':'I wanted to give you something we can actually do together. Let’s make a memory!',ideaId:id,icon:i.icon};move('edit')}
+function reset(){state={screen:'browse',filter:'ALL',gift:emptyGift(),sharedGift:null,suggestion:null,response:null,replyNote:'',fromLink:false,source:'new'};if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);move('browse')}
+function reply(type){state.response={type,note:trim(state.replyNote||'',1000),changes:type==='suggested'?asGift(state.suggestion):null};move('response')}
+async function copyText(text,what){if(location.protocol==='file:')return notify('For shareable links, publish this file on GitHub Pages first.');try{await navigator.clipboard.writeText(text);notify(what+' copied. Send it by text or email.')}catch(err){const input=document.createElement('textarea');input.value=text;document.body.appendChild(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(_e){}input.remove();if(ok)notify(what+' copied.');else window.prompt('Copy this link:',text)}}
+function readLink(){const hash=location.hash.slice(1);if(!hash)return false;try{
+ if(hash.startsWith('gift=')){const decoded=decode(hash.slice(5));if(decoded?.v!==2||!decoded.gift)throw new Error('Invalid invitation');const g=asGift(decoded.gift);if(check(g))throw new Error('This invitation is incomplete');state.sharedGift=g;state.response=null;state.suggestion=null;state.replyNote='';state.fromLink=true;state.screen='recipient';render();return true}
+ if(hash.startsWith('response=')){const decoded=decode(hash.slice(9));if(decoded?.v!==2||!decoded.gift||!decoded.response)throw new Error('Invalid response');const g=asGift(decoded.gift);const r=decoded.response;if(check(g)||!['accepted','declined','suggested'].includes(r.type))throw new Error('This response is incomplete');state.sharedGift=g;state.response={type:r.type,note:trim(r.note||'',1000),changes:r.type==='suggested'?asGift(r.changes):null};if(r.type==='suggested'&&!r.changes)throw new Error('Missing suggested edits');state.suggestion=state.response.changes;state.fromLink=true;state.screen='review';render();return true}
+ }catch(e){notify('This gift or response link could not be opened. Start a new gift.');return false}return false}
+function icsText(str){return String(str??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function icsDateParts(date,time,minutes=0){const [year,month,day]=date.split('-').map(Number);const [hour,minute]=time.split(':').map(Number);const d=new Date(Date.UTC(year,month-1,day,hour,minute+minutes));return `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}T${String(d.getUTCHours()).padStart(2,'0')}${String(d.getUTCMinutes()).padStart(2,'0')}00`}
+function stamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function foldLine(line){let out='',bytes=0;for(const char of line){const width=new TextEncoder().encode(char).length;if(bytes+width>73){out+='\r\n ';bytes=1}out+=char;bytes+=width}return out}
+function downloadIcs(g){if(!g.date||!g.time){notify('A date and time are needed for a calendar invitation.');return}const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Gift of Time//Prototype V2//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${icsText(g.id||makeId())}@giftoftime-prototype`, `DTSTAMP:${stamp()}`,`DTSTART:${icsDateParts(g.date,g.time)}`,`DTEND:${icsDateParts(g.date,g.time,Number(g.duration)||120)}`,`SUMMARY:${icsText(g.title+' · Gift of Time')}`,`DESCRIPTION:${icsText(g.description+'\n\nGift from '+g.from+' to '+g.to+(g.message?'\n\n'+g.message:''))}`,g.place?`LOCATION:${icsText(g.place)}`:null,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Your Gift of Time experience is coming up','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean);const content=lines.map(foldLine).join('\r\n')+'\r\n';const url=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Gift_of_Time_Experience.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);notify('Calendar invitation downloaded. Import it into your calendar.')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;const v=b.dataset.value;
+ if(a==='reset'){reset();return}
+ if(a==='filter'){state.filter=v;render();return}
+ if(a==='browse'){move('browse');return}
+ if(a==='idea'){setIdea(v);return}
+ if(a==='custom'){state.gift=emptyGift();move('edit');return}
+ if(a==='edit'){move('edit');return}
+ if(a==='mode'){if(b.dataset.scope==='suggest'&&state.suggestion){state.suggestion.mode=v}else{state.gift.mode=v}render();return}
+ if(a==='preview'){const err=check(state.gift);if(err){notify(err);return}move('preview');return}
+ if(a==='share'){move('share');return}
+ if(a==='copy-gift'){copyText(giftLink(state.gift),'Gift link');return}
+ if(a==='demo-recipient'){state.sharedGift=asGift(state.gift);state.fromLink=false;state.response=null;state.suggestion=null;state.replyNote='';move('recipient');return}
+ if(a==='return-share'){move('share');return}
+ if(a==='return-recipient'){move('recipient');return}
+ if(a==='accept'){reply('accepted');return}
+ if(a==='suggest'){state.suggestion=asGift(state.sharedGift);state.replyNote='';move('suggest');return}
+ if(a==='decline'){state.replyNote='';move('decline');return}
+ if(a==='submit-suggestion'){const s=state.suggestion;const err=check(s);if(err){notify(err);return}reply('suggested');return}
+ if(a==='submit-decline'){reply('declined');return}
+ if(a==='copy-response'){copyText(responseLink(state.sharedGift,state.response),'Response link');return}
+ if(a==='demo-review'){state.fromLink=false;move('review');return}
+ if(a==='adopt'){state.gift={...asGift(state.response.changes),id:makeId(),from:state.sharedGift.from,to:state.sharedGift.to,message:state.sharedGift.message};state.fromLink=false;if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);move('preview');notify('Suggestion added to a revised invitation. Share it for final approval.');return}
+ if(a==='propose-date'){state.gift={...asGift(state.sharedGift),id:makeId()};state.fromLink=false;if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);move('edit');notify('Add a date and share a new invitation so both people can agree.');return}
+ if(a==='ics'){const g=state.response?.type==='suggested'?state.response.changes:(state.sharedGift||state.gift);downloadIcs(g);return}
+});
+window.addEventListener('hashchange',()=>{if(!readLink()&&!location.hash)reset()});
+if(!readLink())render();
+</script>
+</body>
+</html>
